@@ -1,0 +1,277 @@
+@startuml
+title Fleet Tracking — Detailed Domain Class Diagram
+
+left to right direction
+hide empty members
+skinparam shadowing false
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #DCE9FA
+  BorderColor #455A73
+  ArrowColor #455A73
+  FontColor #172A43
+  AttributeFontColor #172A43
+}
+
+package "Fleet and access" {
+  class Fleet {
+    - id : Integer
+    - code : String
+    - name : String
+  }
+
+  class Role {
+    - id : Short
+    - roleName : String
+  }
+
+  class User {
+    - id : Integer
+    - fullName : String
+    - email : String
+    - passwordHash : String
+    - isActive : Boolean
+    - createdAt : Instant
+  }
+}
+
+package "Vehicle catalogue" {
+  class VehicleType {
+    - typeCode : String
+  }
+
+  class FuelType {
+    - fuelCode : String
+  }
+
+  class Transmission {
+    - transmissionCode : String
+  }
+
+  class VehicleModel {
+    - id : Integer
+    - make : String
+    - model : String
+    - modelYear : Short
+    - engineSizeCc : Integer
+  }
+
+  class Vehicle {
+    - id : Integer
+    - code : String
+    - vin : String
+    - plate : String
+    - warrantyExpiry : LocalDate
+    - status : String
+    - createdAt : Instant
+  }
+}
+
+package "Device and alerts" {
+  class FirmwareVersion {
+    - version : String
+    - releasedAt : Instant
+    - notes : String
+  }
+
+  class Device {
+    - id : Integer
+    - serial : String
+    - lastSeenAt : Instant
+  }
+
+  class Alert {
+    - id : Long
+    - alertType : String
+    - severity : String
+    - title : String
+    - message : String
+    - status : String
+    - sourceType : String
+    - sourceReference : String
+    - createdAt : Instant
+    - acknowledgedAt : Instant
+    - resolvedAt : Instant
+  }
+}
+
+package "Vehicle health" {
+  class VehicleHealthSnapshot {
+    - id : Long
+    - recordedAt : Instant
+    - source : String
+    - oilLevelPct : Short
+    - oilQualityPct : Short
+    - batteryHealthPct : Short
+    - coolantLevelPct : Short
+    - brakeConditionPct : Short
+    - airFilterConditionPct : Short
+    - suspensionConditionPct : Short
+    - transmissionTempC : Float
+    - vibrationMmS : Float
+    - exhaustEmissionPpm : Integer
+  }
+
+  class VehicleTireSnapshot {
+    - snapshotId : Long
+    - wheelPosition : String
+    - pressurePsi : Float
+    - treadDepthMm : Float
+  }
+}
+
+package "Maintenance" {
+  class ServiceProvider {
+    - id : Integer
+    - name : String
+  }
+
+  class ServiceType {
+    - serviceType : String
+  }
+
+  class MaintenanceRecord {
+    - id : Long
+    - eventType : String
+    - performedOn : LocalDate
+    - odometerKm : Integer
+    - cost : BigDecimal
+    - notes : String
+  }
+
+  class MaintenanceItem {
+    - id : Long
+    - description : String
+    - nextDueDate : LocalDate
+    - nextDueOdometerKm : Integer
+  }
+}
+
+package "Diagnostics and telemetry" {
+  class PidDefinition {
+    - pid : String
+    - name : String
+    - unit : String
+  }
+
+  class DtcCode {
+    - code : String
+    - description : String
+  }
+
+  class DtcEvent {
+    - id : Long
+    - ts : Instant
+    - status : String
+  }
+
+  class DtcFreezeFrameValue {
+    - eventId : Long
+    - pid : String
+    - value : Double
+  }
+
+  class Telemetry {
+    - ts : Instant
+    - vehicleId : Integer
+    - rpm : Float
+    - speedKmh : Float
+    - coolantC : Float
+    - engineLoadPct : Float
+    - throttlePct : Float
+    - intakeTempC : Float
+    - mafGps : Float
+    - fuelLevelPct : Float
+    - batteryV : Float
+  }
+
+  class TelemetryReading {
+    - ts : Instant
+    - vehicleId : Integer
+    - pid : String
+    - value : Double
+  }
+}
+
+package "Tracking and prediction" {
+  class GpsPosition {
+    - ts : Instant
+    - vehicleId : Integer
+    - geom : Point
+    - speedKmh : Float
+    - headingDeg : Float
+    - altitudeM : Float
+    - hdop : Float
+    - satellites : Short
+  }
+
+  class Trip {
+    - id : Long
+    - startedAt : Instant
+    - endedAt : Instant
+    - route : LineString
+    - distanceKm : Float
+    - maxSpeedKmh : Float
+    - avgSpeedKmh : Float
+  }
+
+  class Component {
+    - component : String
+  }
+
+  class ModelVersion {
+    - modelVersion : String
+    - trainedAt : Instant
+    - notes : String
+  }
+
+  class RulPrediction {
+    - ts : Instant
+    - vehicleId : Integer
+    - component : String
+    - predictedRulS : Float
+    - confidence : Float
+  }
+}
+
+Fleet "1" -- "0..*" Vehicle : fleet
+VehicleModel "1" -- "0..*" Vehicle : model
+VehicleType "1" -- "0..*" VehicleModel : vehicle type
+FuelType "1" -- "0..*" VehicleModel : fuel type
+Transmission "1" -- "0..*" VehicleModel : transmission
+
+Role "1" -- "0..*" User : role
+Fleet "0..1" -- "0..*" User : fleet
+
+Vehicle "0..1" -- "0..1" Device : assigned vehicle
+FirmwareVersion "1" -- "0..*" Device : firmware
+Vehicle "1" -- "0..*" Alert : vehicle
+User "0..1" -- "0..*" Alert : acknowledged by
+User "0..1" -- "0..*" Alert : resolved by
+
+Vehicle "1" *-- "0..*" VehicleHealthSnapshot : health snapshots
+VehicleHealthSnapshot "1" *-- "0..*" VehicleTireSnapshot : tyre snapshots
+
+Vehicle "1" -- "0..*" MaintenanceRecord : maintenance records
+ServiceProvider "0..1" -- "0..*" MaintenanceRecord : provider
+MaintenanceRecord "1" *-- "0..*" MaintenanceItem : items
+ServiceType "1" -- "0..*" MaintenanceItem : service type
+
+Vehicle "1" -- "0..*" DtcEvent : DTC events
+DtcCode "1" -- "0..*" DtcEvent : DTC code
+DtcEvent "1" *-- "0..*" DtcFreezeFrameValue : freeze frame values
+PidDefinition "1" -- "0..*" DtcFreezeFrameValue : PID
+
+Vehicle "1" -- "0..*" Telemetry : telemetry
+Vehicle "1" -- "0..*" TelemetryReading : additional readings
+PidDefinition "1" -- "0..*" TelemetryReading : PID definition
+
+Vehicle "1" -- "0..*" GpsPosition : positions
+Vehicle "1" -- "0..*" Trip : trips
+User "0..1" -- "0..*" Trip : driver
+
+Vehicle "1" -- "0..*" RulPrediction : RUL predictions
+Component "1" -- "0..*" RulPrediction : component
+ModelVersion "0..1" -- "0..*" RulPrediction : model version
+@enduml
