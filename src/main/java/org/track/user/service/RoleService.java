@@ -8,14 +8,31 @@ import org.track.user.repository.RoleRepository;
 import java.util.List;
 import java.util.Optional;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class RoleService {
-    @Inject RoleRepository roleRepository;
+    @Inject
+    RoleRepository roleRepository;
 
-    public List<Role> getAllRoles() { throw new UnsupportedOperationException("Stub"); }
-    public Optional<Role> getRoleById(Short id) { throw new UnsupportedOperationException("Stub"); }
-    public Role createRole(Role role) { throw new UnsupportedOperationException("Stub"); }
-    public Role updateRole(Role role) { throw new UnsupportedOperationException("Stub"); }
-    public boolean deleteRole(Short id) { throw new UnsupportedOperationException("Stub"); }
+    public List<Role> getAllRoles() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public Optional<Role> getRoleById(Short id) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public Role createRole(Role role) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public Role updateRole(Role role) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean deleteRole(Short id) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

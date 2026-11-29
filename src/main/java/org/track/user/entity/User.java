@@ -5,10 +5,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.track.fleet.entity.Fleet;
-import java.time.Instant;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
+import org.track.fleet.entity.Fleet;
+
+import java.time.Instant;
 
 @Entity
 @Table(name = "users")

@@ -4,7 +4,9 @@ import io.quarkus.hibernate.orm.panache.PanacheRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.track.dtc.entity.DtcCode;
 
-/** Repository type declaration only. */
+/**
+ * Repository type declaration only.
+ */
 @ApplicationScoped
 public class DtcCodeRepository implements PanacheRepository<DtcCode> {
 }

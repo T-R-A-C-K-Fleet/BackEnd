@@ -7,12 +7,23 @@ import org.track.maintenance.repository.ServiceTypeRepository;
 
 import java.util.List;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class ServiceTypeService {
-    @Inject ServiceTypeRepository serviceTypeRepository;
+    @Inject
+    ServiceTypeRepository serviceTypeRepository;
 
-    public List<ServiceType> getAllServiceTypes() { throw new UnsupportedOperationException("Stub"); }
-    public ServiceType createServiceType(ServiceType serviceType) { throw new UnsupportedOperationException("Stub"); }
-    public boolean deleteServiceType(String serviceType) { throw new UnsupportedOperationException("Stub"); }
+    public List<ServiceType> getAllServiceTypes() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public ServiceType createServiceType(ServiceType serviceType) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean deleteServiceType(String serviceType) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

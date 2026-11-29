@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.locationtech.jts.geom.LineString;
 import org.track.user.entity.User;
 import org.track.vehicle.entity.Vehicle;
+
 import java.time.Instant;
 
 @Entity

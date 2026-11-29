@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.track.telemetry.entity.PidDefinition;
+
 import java.io.Serializable;
 
 @Entity

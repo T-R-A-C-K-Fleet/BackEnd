@@ -7,16 +7,41 @@ import jakarta.ws.rs.core.Response;
 import org.track.vehicle.dto.VehicleModelDTO;
 import org.track.vehicle.service.VehicleModelService;
 
-/** Endpoint declarations only. */
+/**
+ * Endpoint declarations only.
+ */
 @Path("/api/vehicle-models")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class VehicleModelController {
-    @Inject VehicleModelService vehicleModelService;
+    @Inject
+    VehicleModelService vehicleModelService;
 
-    @GET public Response getAll() { return Response.status(Response.Status.NOT_IMPLEMENTED).build(); }
-    @GET @Path("/{id}") public Response getById(@PathParam("id") Integer id) { return Response.status(Response.Status.NOT_IMPLEMENTED).build(); }
-    @POST public Response create(VehicleModelDTO model) { return Response.status(Response.Status.NOT_IMPLEMENTED).build(); }
-    @PUT @Path("/{id}") public Response update(@PathParam("id") Integer id, VehicleModelDTO model) { return Response.status(Response.Status.NOT_IMPLEMENTED).build(); }
-    @DELETE @Path("/{id}") public Response delete(@PathParam("id") Integer id) { return Response.status(Response.Status.NOT_IMPLEMENTED).build(); }
+    @GET
+    public Response getAll() {
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+    }
+
+    @GET
+    @Path("/{id}")
+    public Response getById(@PathParam("id") Integer id) {
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+    }
+
+    @POST
+    public Response create(VehicleModelDTO model) {
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    public Response update(@PathParam("id") Integer id, VehicleModelDTO model) {
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response delete(@PathParam("id") Integer id) {
+        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+    }
 }

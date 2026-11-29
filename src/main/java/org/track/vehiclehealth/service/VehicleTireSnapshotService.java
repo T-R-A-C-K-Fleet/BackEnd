@@ -7,12 +7,23 @@ import org.track.vehiclehealth.repository.VehicleTireSnapshotRepository;
 
 import java.util.List;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class VehicleTireSnapshotService {
-    @Inject VehicleTireSnapshotRepository vehicleTireSnapshotRepository;
+    @Inject
+    VehicleTireSnapshotRepository vehicleTireSnapshotRepository;
 
-    public List<VehicleTireSnapshot> getTiresBySnapshot(Long snapshotId) { throw new UnsupportedOperationException("Stub"); }
-    public VehicleTireSnapshot saveTire(VehicleTireSnapshot tire) { throw new UnsupportedOperationException("Stub"); }
-    public boolean deleteTire(Long snapshotId, String wheelPosition) { throw new UnsupportedOperationException("Stub"); }
+    public List<VehicleTireSnapshot> getTiresBySnapshot(Long snapshotId) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public VehicleTireSnapshot saveTire(VehicleTireSnapshot tire) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean deleteTire(Long snapshotId, String wheelPosition) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

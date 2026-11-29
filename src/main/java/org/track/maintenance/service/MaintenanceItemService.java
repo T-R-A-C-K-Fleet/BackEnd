@@ -8,14 +8,31 @@ import org.track.maintenance.repository.MaintenanceItemRepository;
 import java.util.List;
 import java.util.Optional;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class MaintenanceItemService {
-    @Inject MaintenanceItemRepository maintenanceItemRepository;
+    @Inject
+    MaintenanceItemRepository maintenanceItemRepository;
 
-    public List<MaintenanceItem> getItemsByRecord(Long recordId) { throw new UnsupportedOperationException("Stub"); }
-    public Optional<MaintenanceItem> getItemById(Long id) { throw new UnsupportedOperationException("Stub"); }
-    public MaintenanceItem createItem(MaintenanceItem item) { throw new UnsupportedOperationException("Stub"); }
-    public MaintenanceItem updateItem(MaintenanceItem item) { throw new UnsupportedOperationException("Stub"); }
-    public boolean deleteItem(Long id) { throw new UnsupportedOperationException("Stub"); }
+    public List<MaintenanceItem> getItemsByRecord(Long recordId) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public Optional<MaintenanceItem> getItemById(Long id) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public MaintenanceItem createItem(MaintenanceItem item) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public MaintenanceItem updateItem(MaintenanceItem item) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean deleteItem(Long id) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

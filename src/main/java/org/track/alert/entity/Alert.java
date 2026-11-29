@@ -8,6 +8,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 import org.track.user.entity.User;
 import org.track.vehicle.entity.Vehicle;
+
 import java.time.Instant;
 
 @Entity

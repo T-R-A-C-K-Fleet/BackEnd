@@ -7,6 +7,7 @@ import lombok.Setter;
 import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 import org.track.fleet.entity.Fleet;
+
 import java.time.Instant;
 import java.time.LocalDate;
 

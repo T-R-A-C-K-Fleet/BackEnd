@@ -7,11 +7,19 @@ import org.track.dtc.repository.DtcFreezeFrameValueRepository;
 
 import java.util.List;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class DtcFreezeFrameService {
-    @Inject DtcFreezeFrameValueRepository dtcFreezeFrameValueRepository;
+    @Inject
+    DtcFreezeFrameValueRepository dtcFreezeFrameValueRepository;
 
-    public List<DtcFreezeFrameValue> getValuesByEvent(Long eventId) { throw new UnsupportedOperationException("Stub"); }
-    public DtcFreezeFrameValue saveValue(DtcFreezeFrameValue value) { throw new UnsupportedOperationException("Stub"); }
+    public List<DtcFreezeFrameValue> getValuesByEvent(Long eventId) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public DtcFreezeFrameValue saveValue(DtcFreezeFrameValue value) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

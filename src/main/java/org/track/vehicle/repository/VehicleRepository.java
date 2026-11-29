@@ -1,6 +1,6 @@
 package org.track.vehicle.repository;
 
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
+import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.track.vehicle.entity.Vehicle;
 
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ApplicationScoped
-public class VehicleRepository implements PanacheRepository<Vehicle> {
+public class VehicleRepository implements PanacheRepositoryBase<Vehicle, Integer> {
 
     public Optional<Vehicle> findByCode(String code) {
         return find("code", code).firstResultOptional();

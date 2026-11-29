@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.track.common.entity.Component;
 import org.track.vehicle.entity.Vehicle;
+
 import java.io.Serializable;
 import java.time.Instant;
 

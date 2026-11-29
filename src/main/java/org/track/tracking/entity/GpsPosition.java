@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.locationtech.jts.geom.Point;
 import org.track.vehicle.entity.Vehicle;
+
 import java.io.Serializable;
 import java.time.Instant;
 

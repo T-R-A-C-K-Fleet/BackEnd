@@ -8,14 +8,31 @@ import org.track.device.repository.FirmwareVersionRepository;
 import java.util.List;
 import java.util.Optional;
 
-/** Service contract placeholder; CRUD behaviour is deliberately not implemented. */
+/**
+ * Service contract placeholder; CRUD behaviour is deliberately not implemented.
+ */
 @ApplicationScoped
 public class FirmwareVersionService {
-    @Inject FirmwareVersionRepository firmwareVersionRepository;
+    @Inject
+    FirmwareVersionRepository firmwareVersionRepository;
 
-    public List<FirmwareVersion> getAllFirmwareVersions() { throw new UnsupportedOperationException("Stub"); }
-    public Optional<FirmwareVersion> getFirmwareVersion(String version) { throw new UnsupportedOperationException("Stub"); }
-    public FirmwareVersion createFirmwareVersion(FirmwareVersion version) { throw new UnsupportedOperationException("Stub"); }
-    public FirmwareVersion updateFirmwareVersion(FirmwareVersion version) { throw new UnsupportedOperationException("Stub"); }
-    public boolean deleteFirmwareVersion(String version) { throw new UnsupportedOperationException("Stub"); }
+    public List<FirmwareVersion> getAllFirmwareVersions() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public Optional<FirmwareVersion> getFirmwareVersion(String version) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public FirmwareVersion createFirmwareVersion(FirmwareVersion version) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public FirmwareVersion updateFirmwareVersion(FirmwareVersion version) {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean deleteFirmwareVersion(String version) {
+        throw new UnsupportedOperationException("Stub");
+    }
 }
