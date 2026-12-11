@@ -1,7 +1,7 @@
-package org.track.auth.service;
+package org.track.authentication.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import org.track.auth.dto.LoginRequestDTO;
+import org.track.authentication.dto.LoginRequestDTO;
 
 /** Security boundary for FR-AUTH-01, FR-AUTH-04 through FR-AUTH-06, and NFR-SEC-05. */
 @ApplicationScoped

@@ -42,4 +42,5 @@ public class UserService {
     public boolean deleteUser(Integer id) {
         return userRepository.deleteById(id);
     }
+
 }

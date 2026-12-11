@@ -19,7 +19,15 @@ public class VehicleController {
 
     @GET
     public Response getAll(@QueryParam("fleetId") Integer fleetId) {
-        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+        var vehcles = (fleetId != null)
+                ? vehicleService.getVehiclesByFleet(fleetId)
+                : vehicleService.getAllVehicles();
+        var dtos = vehcles.stream()
+                .map(v -> new VehicleDTO(
+                        v.getId(), v.getFleet().getId(), v.getModel().getId(),
+                        v.getCode(), v.getVin(), v.getPlate(), v.getWarrantyExpiry(), v.getStatus()))
+                .toList();
+        return Response.ok(dtos).build();
     }
 
     @GET

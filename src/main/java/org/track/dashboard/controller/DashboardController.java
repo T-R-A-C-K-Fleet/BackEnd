@@ -7,7 +7,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-/** Endpoint declarations for dashboard read models; front-end localisation happens outside this API. */
+/**  Endpoint declarations for dashboard-read models; front-end localisation happens outside this API. */
 @Path("/api/dashboard")
 @Produces(MediaType.APPLICATION_JSON)
 public class DashboardController {
