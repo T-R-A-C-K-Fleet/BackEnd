@@ -28,6 +28,12 @@ public class FleetController {
         return Response.status(Response.Status.NOT_IMPLEMENTED).build();
     }
 
+    @GET
+    @Path("/{fleetId}/overview")
+    public Response getTelemetryOverview(@PathParam("fleetId") Integer fleetId) {
+        return Response.ok(fleetService.getTelemetryOverview(fleetId)).build();
+    }
+
     @POST
     public Response create(FleetDTO fleet) {
         return Response.status(Response.Status.NOT_IMPLEMENTED).build();

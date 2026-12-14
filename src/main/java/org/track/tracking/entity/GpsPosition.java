@@ -1,6 +1,7 @@
 package org.track.tracking.entity;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -48,6 +49,7 @@ public class GpsPosition {
     @Getter
     @Setter
     @NoArgsConstructor
+    @EqualsAndHashCode
     public static class GpsPositionId implements Serializable {
         private Instant ts;
         private Integer vehicleId;

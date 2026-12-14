@@ -65,6 +65,29 @@ If you want to learn more about building native executables, please consult <htt
 - SmallRye JWT Build ([guide](https://quarkus.io/guides/security-jwt-build)): Create JSON Web Token with SmallRye JWT Build API
 - JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
 
+## Real-time fleet telemetry
+
+The telemetry feature accepts validated vehicle readings, saves the OBD speed value to
+`telemetry` and the GPS position to `gps_positions`, and publishes an immutable live frame
+after the database transaction commits.
+
+- `POST /api/telemetry` ingests a JSON record containing a 17-character `vin`, `capturedAt`
+  timestamp, non-negative `speedKph`, and latitude/longitude coordinates. A successful
+  response is `201 Created` with the live frame; an unknown VIN returns `404`.
+- `GET /api/fleets/{fleetId}/overview` returns the latest available telemetry frame for each
+  vehicle in the fleet. Vehicles without a telemetry reading are omitted.
+- `WS /ws/fleets/{fleetId}/telemetry` streams JSON frames for the selected fleet after
+  successful commits. `speedState` is `STOPPED` at zero speed and `MOVING` above zero.
+
+The dashboard endpoint uses the existing Flyway schema and requires a configured PostgreSQL
+database with the project’s TimescaleDB and PostGIS extensions.
+
+Run the telemetry tests with:
+
+```shell
+mvn test -Dtest=TelemetryResourceTest
+```
+
 ## Provided Code
 
 ### Hibernate ORM
