@@ -1,6 +1,7 @@
 package org.track.telemetry.entity;
 
 import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -57,6 +58,7 @@ public class Telemetry {
     @Getter
     @Setter
     @NoArgsConstructor
+    @EqualsAndHashCode
     public static class TelemetryId implements Serializable {
         private Instant ts;
         private Integer vehicleId;

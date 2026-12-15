@@ -33,29 +33,24 @@ public class ImpVehicleMapper implements VehicleMapper{
                 v.getVin(),
                 v.getPlate(),
                 v.getWarrantyExpiry(),
-                v.getStatus()
-        );
-
+                v.getStatus());
     }
 
     @Override
     public Vehicle toEntity(VehicleDTO dto) {
         if (dto == null) return null;
-        Vehicle v = new Vehicle();
-        v.setFleet(fleetRepository.findByIdOptional(dto.fleetId())
-                .orElseThrow(() -> new NotFoundException("Fleet not found: " + dto.fleetId())));
-        v.setModel(vehicleModelRepository.findByIdOptional(dto.modelId())
-                .orElseThrow(() -> new NotFoundException("Model not found: " + dto.modelId())));
-        v.setCode(dto.code());
-        v.setVin(dto.vin());
-        v.setPlate(dto.plate());
-        v.setWarrantyExpiry(dto.warrantyExpiry());
-        if (dto.status() != null) {
-            v.setStatus(dto.status());
-        }
-        return v;
+
+        Vehicle vehicle = new Vehicle();
+        vehicle.setId(dto.id());
+        vehicle.setFleet(fleetRepository.findByIdOptional(dto.fleetId())
+                .orElseThrow(() -> new NotFoundException("Fleet " + dto.fleetId() + " was not found")));
+        vehicle.setModel(vehicleModelRepository.findByIdOptional(dto.modelId())
+                .orElseThrow(() -> new NotFoundException("Vehicle model " + dto.modelId() + " was not found")));
+        vehicle.setCode(dto.code());
+        vehicle.setVin(dto.vin());
+        vehicle.setPlate(dto.plate());
+        vehicle.setWarrantyExpiry(dto.warrantyExpiry());
+        vehicle.setStatus(dto.status());
+        return vehicle;
     }
-
-
-
 }
