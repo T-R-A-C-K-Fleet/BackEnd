@@ -5,6 +5,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.track.vehicle.dto.VehicleDTO;
+import org.track.vehicle.mapper.VehicleMapper;
 import org.track.vehicle.service.VehicleService;
 
 /**
@@ -17,15 +18,16 @@ public class VehicleController {
     @Inject
     VehicleService vehicleService;
 
+    @Inject
+    VehicleMapper vehicleMapper;
+
     @GET
     public Response getAll(@QueryParam("fleetId") Integer fleetId) {
-        var vehcles = (fleetId != null)
+        var vehicles = (fleetId != null)
                 ? vehicleService.getVehiclesByFleet(fleetId)
                 : vehicleService.getAllVehicles();
-        var dtos = vehcles.stream()
-                .map(v -> new VehicleDTO(
-                        v.getId(), v.getFleet().getId(), v.getModel().getId(),
-                        v.getCode(), v.getVin(), v.getPlate(), v.getWarrantyExpiry(), v.getStatus()))
+        var dtos = vehicles.stream()
+                .map(vehicleMapper::toDto)
                 .toList();
         return Response.ok(dtos).build();
     }
@@ -33,7 +35,7 @@ public class VehicleController {
     @GET
     @Path("/{id}")
     public Response getById(@PathParam("id") Integer id) {
-        return Response.status(Response.Status.NOT_IMPLEMENTED).build();
+
     }
 
     @POST
