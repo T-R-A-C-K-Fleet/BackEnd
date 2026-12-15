@@ -35,7 +35,9 @@ public class VehicleController {
     @GET
     @Path("/{id}")
     public Response getById(@PathParam("id") Integer id) {
-
+        var vehicle = vehicleService.getVehicleById(id);
+        return vehicle.map(v -> Response.ok(vehicleMapper.toDto(v)).build())
+                .orElse(Response.status(Response.Status.NOT_FOUND).build());
     }
 
     @POST
