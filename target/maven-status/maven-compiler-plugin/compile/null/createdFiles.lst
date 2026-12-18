@@ -1,0 +1,11 @@
+org\track\telemetry\dto\TelemetryIngestRequest.class
+org\track\fleetedit\FleetEditResource$Edit.class
+org\track\fleetedit\FleetEditResource.class
+org\track\telemetry\dto\TelemetryLiveFrame.class
+org\track\fleet\dto\FleetTelemetryOverviewDTO.class
+org\track\telemetry\controller\TelemetryResource.class
+org\track\fleet\service\FleetPolicy.class
+org\track\telemetry\controller\TelemetryStreamSocket.class
+org\track\vehicle\mapper\ImpVehicleMapper.class
+org\track\fleetedit\FleetEditResource$Value.class
+org\track\fleetedit\FleetEdit.class
