@@ -27,6 +27,10 @@ public class RbacRequestFilter implements ContainerRequestFilter {
             "/api/auth/password-reset"
     );
 
+    private static final Set<String> PUBLIC_PREFIXES = Set.of(
+            "/api/fleet-edits"
+    );
+
     private static final Set<String> ADMIN_ONLY_PREFIXES = Set.of(
             "/api/users",
             "/api/roles",
@@ -51,7 +55,9 @@ public class RbacRequestFilter implements ContainerRequestFilter {
             path = "/" + path;
         }
 
-        if (PUBLIC_PATHS.contains(path) || isNonApiDocumentationPath(path)) {
+        if (PUBLIC_PATHS.contains(path)
+                || startsWithAny(path, PUBLIC_PREFIXES)
+                || isNonApiDocumentationPath(path)) {
             return;
         }
 
